@@ -1,5 +1,6 @@
 const express = require('express');
 const app = express();
+const blogRoutes = require('./routes/blog_routes');
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
@@ -7,6 +8,7 @@ app.use(express.urlencoded({ extended: true }));
 app.get('/', (req, res) => {
   res.json({ message: 'ok' });
 });
+app.use('/blogs', blogRoutes);
 
 mongoose.connect('mongodb://localhost:27017/mydatabase')
 .then(() => {
